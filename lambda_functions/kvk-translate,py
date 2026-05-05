@@ -1,0 +1,14 @@
+import boto3
+
+translate = boto3.client('translate')
+
+def lambda_handler(event, context):
+    text = event["message"]
+
+    result = translate.translate_text(
+        Text=text,
+        SourceLanguageCode="en",
+        TargetLanguageCode="te"
+    )
+
+    return {"translated": result["TranslatedText"]}

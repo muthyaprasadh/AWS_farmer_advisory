@@ -1,0 +1,14 @@
+import boto3
+
+polly = boto3.client('polly')
+
+def lambda_handler(event, context):
+    text = event["message"]
+
+    response = polly.synthesize_speech(
+        Text=text,
+        OutputFormat="mp3",
+        VoiceId="Aditi"
+    )
+
+    return {"status": "audio created"}
